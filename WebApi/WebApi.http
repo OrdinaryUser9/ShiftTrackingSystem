@@ -1,0 +1,11 @@
+@WebApi_HostAddress = https://localhost:7231
+
+GET {{WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+@id=0
+GET {{WebApi_HostAddress}}/api/reports/GetReportById/{{id}}
+
+###

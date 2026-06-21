@@ -1,0 +1,22 @@
+﻿using Core;
+using Domain.Enums;
+using HandoverTrackingSystem.Models;
+using ShiftTrackingSystem.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Application.Features.Reports.DTOs;
+
+public class CreateReportResponseDto : IDto
+{
+    public DateTime ReportDate { get; set; }
+
+    public int CreatorId { get; set; }
+
+    public string Note { get; set; }
+
+    public ReportStatus Status { get; set; }
+
+    public int ShiftId { get; set; }
+}

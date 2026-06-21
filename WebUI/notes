@@ -1,0 +1,1 @@
+Entities: User (fk Roles), Role (fk Permissions), Permission, Reports, Handover, 
