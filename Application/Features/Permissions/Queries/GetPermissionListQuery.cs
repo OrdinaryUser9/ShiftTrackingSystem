@@ -1,19 +1,19 @@
 ﻿using Application.Features.Permissions.DTOs;
-using Application.Features.Reports.DTOs;
+using Application.Features.Permissions.DTOs;
 using Application.Repositories;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Reports.Queries;
+namespace Application.Features.Permissions.Queries;
 
 public class GetPermissionListQuery : IRequest<GetPermissionListDto>
 {
-    public class GetReportListQueryHandler : IRequestHandler<GetPermissionListQuery, GetPermissionListDto>
+    public class GetPermissionListQueryHandler : IRequestHandler<GetPermissionListQuery, GetPermissionListDto>
     {
-        private readonly IReportRepository _permissionRepository;
+        private readonly IPermissionRepository _permissionRepository;
         private readonly IMapper _mapper;
 
-        public GetReportListQueryHandler(IReportRepository permissionRepository, IMapper mapper)
+        public GetPermissionListQueryHandler(IPermissionRepository permissionRepository, IMapper mapper)
         {
             _permissionRepository = permissionRepository;
             _mapper = mapper;
@@ -23,11 +23,11 @@ public class GetPermissionListQuery : IRequest<GetPermissionListDto>
         {
             var permissions = await _permissionRepository.GetAllAsync();
 
-            var mappedReports = _mapper.Map<IList<GetPermissionByIdDto>>(permissions);
+            var mappedPermissions = _mapper.Map<IList<GetPermissionByIdDto>>(permissions.Where(q => !q.IsDeleted));
 
             return new GetPermissionListDto
             {
-                Items = mappedReports
+                Items = mappedPermissions
             };
         }
     }

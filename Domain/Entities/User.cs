@@ -14,3 +14,4 @@ public class User : Entity<int>
     public virtual ICollection<Handover> AcceptorHandovers { get; set; } = [];
 
 }
+

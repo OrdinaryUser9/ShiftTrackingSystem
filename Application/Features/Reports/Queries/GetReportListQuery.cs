@@ -22,7 +22,7 @@ public class GetReportListQuery : IRequest<GetReportListDto>
         {
             var reports = await _reportRepository.GetAllAsync();
 
-            var mappedReports = _mapper.Map<IList<GetReportByIdDto>>(reports);
+            var mappedReports = _mapper.Map<IList<GetReportByIdDto>>(reports.Where(q => !q.IsDeleted));
 
             return new GetReportListDto
             {

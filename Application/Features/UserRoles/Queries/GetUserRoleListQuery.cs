@@ -22,7 +22,7 @@ public class GetUserRoleListQuery : IRequest<GetUserRoleListDto>
         {
             var userRoles = await _userRoleRepository.GetAllAsync();
 
-            var mappedUserRoles = _mapper.Map<IList<GetUserRoleByIdDto>>(userRoles);
+            var mappedUserRoles = _mapper.Map<IList<GetUserRoleByIdDto>>(userRoles.Where(q => !q.IsDeleted));
 
             return new GetUserRoleListDto
             {

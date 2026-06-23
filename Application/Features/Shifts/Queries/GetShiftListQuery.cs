@@ -22,7 +22,7 @@ public class GetShiftListQuery : IRequest<GetShiftListDto>
         {
             var shifts = await _shiftRepository.GetAllAsync();
 
-            var mappedShifts = _mapper.Map<IList<GetShiftByIdDto>>(shifts);
+            var mappedShifts = _mapper.Map<IList<GetShiftByIdDto>>(shifts.Where(q => !q.IsDeleted));
 
             return new GetShiftListDto
             {

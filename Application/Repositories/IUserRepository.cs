@@ -8,6 +8,10 @@ namespace Application.Repositories;
 
 public interface IUserRepository : IAsyncRepository<User, int>
 {
+    Task<User> GetByEmailAsync(string email);
+
+    Task<bool> CheckUserInDb(string email, string password);
+
     //Task<ICollection<User>> GetAllAsync();
 
     //Task<User> GetByIdAsync(int id);

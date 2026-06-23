@@ -1,0 +1,364 @@
+Folder PATH listing
+Volume serial number is 000000D0 6AA1:38C0
+C:.
+|   .gitattributes
+|   .gitignore
+|   ShiftTrackingSystem.slnLaunch.user
+|   ShiftTrackingSystem.slnx
+|   solution_structure.txt
++---Application
+|   |   Application.csproj
+|   |   ApplicationServiceRegistration.cs
+|   |   
+|   |               
+|   +---Exceptions
+|   |       NotFoundException.cs
+|   |       
+|   +---Features
+|   |   +---Authentication
+|   |   |   +---Commands
+|   |   |   |       UserLoginCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       UserLoginDto.cs
+|   |   |   |       
+|   |   |   \---Profiles
+|   |   |           Mapper.cs
+|   |   |           
+|   |   +---Handovers
+|   |   |   +---Commands
+|   |   |   |       CreateHandoverCommand.cs
+|   |   |   |       DeleteHandoverCommand.cs
+|   |   |   |       UpdateHandoverCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       CreateHandoverResponseDto.cs
+|   |   |   |       DeleteHandoverResponseDto.cs
+|   |   |   |       GetHandoverByIdDto.cs
+|   |   |   |       GetHandoverListDto.cs
+|   |   |   |       UpdateHandoverResponseDto.cs
+|   |   |   |       
+|   |   |   +---Profiles
+|   |   |   |       Mapper.cs
+|   |   |   |       
+|   |   |   \---Queries
+|   |   |           GetHandoverByIdQuery.cs
+|   |   |           GetHandoverListQuery.cs
+|   |   |           
+|   |   +---Permissions
+|   |   |   +---Commands
+|   |   |   |       CreatePermissionCommand.cs
+|   |   |   |       DeletePermissionCommand.cs
+|   |   |   |       UpdatePermissionCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       CreatePermissionResponseDto.cs
+|   |   |   |       DeletePermissionResponseDto.cs
+|   |   |   |       GetPermissionByIdDto.cs
+|   |   |   |       GetPermissionListDto.cs
+|   |   |   |       UpdatePermissionResponseDto.cs
+|   |   |   |       
+|   |   |   +---Profiles
+|   |   |   |       Mapper.cs
+|   |   |   |       
+|   |   |   \---Queries
+|   |   |           GetPermissionByIdQuery.cs
+|   |   |           GetPermissionListQuery.cs
+|   |   |           
+|   |   +---Reports
+|   |   |   +---Commands
+|   |   |   |       CreateReportCommand.cs
+|   |   |   |       DeleteReportCommand.cs
+|   |   |   |       UpdateReportCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       CreateReportResponseDto.cs
+|   |   |   |       DeleteReportResponseDto.cs
+|   |   |   |       GetReportByIdDto.cs
+|   |   |   |       GetReportListDto.cs
+|   |   |   |       UpdateReportResponseDto.cs
+|   |   |   |       
+|   |   |   +---Profiles
+|   |   |   |       Mapper.cs
+|   |   |   |       
+|   |   |   \---Queries
+|   |   |           GetReportByIdQuery.cs
+|   |   |           GetReportListQuery.cs
+|   |   |           
+|   |   +---RolePermissions
+|   |   |   +---Commands
+|   |   |   |       CreateRolePermissionCommand.cs
+|   |   |   |       DeleteRolePermissionCommand.cs
+|   |   |   |       UpdateRolePermissionCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       CreateRolePermissionResponseDto.cs
+|   |   |   |       DeleteRolePermissionResponseDto.cs
+|   |   |   |       GetRolePermissionByIdDto.cs
+|   |   |   |       GetRolePermissionListDto.cs
+|   |   |   |       UpdateRolePermissionResponseDto.cs
+|   |   |   |       
+|   |   |   +---Profiles
+|   |   |   |       Mapper.cs
+|   |   |   |       
+|   |   |   \---Queries
+|   |   |           GetRolePermissionByIdQuery.cs
+|   |   |           GetRolePermissionListQuery.cs
+|   |   |           
+|   |   +---Roles
+|   |   |   +---Commands
+|   |   |   |       CreateRoleCommand.cs
+|   |   |   |       DeleteRoleCommand.cs
+|   |   |   |       UpdateRoleCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       CreateRoleResponseDto.cs
+|   |   |   |       DeleteRoleResponseDto.cs
+|   |   |   |       GetRoleByIdDto.cs
+|   |   |   |       GetRoleListDto.cs
+|   |   |   |       UpdateRoleResponseDto.cs
+|   |   |   |       
+|   |   |   +---Profiles
+|   |   |   |       Mapper.cs
+|   |   |   |       
+|   |   |   \---Queries
+|   |   |           GetRoleByIdQuery.cs
+|   |   |           GetRoleListQuery.cs
+|   |   |           
+|   |   +---Shifts
+|   |   |   +---Commands
+|   |   |   |       CreateShiftCommand.cs
+|   |   |   |       DeleteShiftCommand.cs
+|   |   |   |       UpdateShiftCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       CreateShiftResponseDto.cs
+|   |   |   |       DeleteShiftResponseDto.cs
+|   |   |   |       GetShiftByIdDto.cs
+|   |   |   |       GetShiftListDto.cs
+|   |   |   |       UpdateShiftResponseDto.cs
+|   |   |   |       
+|   |   |   +---Profiles
+|   |   |   |       Mapper.cs
+|   |   |   |       
+|   |   |   \---Queries
+|   |   |           GetShiftByIdQuery.cs
+|   |   |           GetShiftListQuery.cs
+|   |   |           
+|   |   +---UserRoles
+|   |   |   +---Commands
+|   |   |   |       CreateUserRoleCommand.cs
+|   |   |   |       DeleteUserRoleCommand.cs
+|   |   |   |       UpdateUserRoleCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       CreateUserRoleResponseDto.cs
+|   |   |   |       DeleteUserRoleResponseDto.cs
+|   |   |   |       GetUserRoleByIdDto.cs
+|   |   |   |       GetUserRoleListDto.cs
+|   |   |   |       UpdateUserRoleResponseDto.cs
+|   |   |   |       
+|   |   |   +---Profiles
+|   |   |   |       Mapper.cs
+|   |   |   |       
+|   |   |   \---Queries
+|   |   |           GetUserRoleListQuery.cs
+|   |   |           GetUserRolerByIdQuery.cs
+|   |   |           
+|   |   +---Users
+|   |   |   +---Commands
+|   |   |   |       CreateUserCommand.cs
+|   |   |   |       DeleteUserCommand.cs
+|   |   |   |       UpdateUserCommand.cs
+|   |   |   |       
+|   |   |   +---DTOs
+|   |   |   |       CreateUserResponseDto.cs
+|   |   |   |       DeleteUserResponseDto.cs
+|   |   |   |       GetUserByIdDto.cs
+|   |   |   |       GetUserListDto.cs
+|   |   |   |       UpdateUserResponseDto.cs
+|   |   |   |       
+|   |   |   +---Profiles
+|   |   |   |       Mapper.cs
+|   |   |   |       
+|   |   |   \---Queries
+|   |   |           GetUserByIdQuery.cs
+|   |   |           GetUserListQuery.cs
+|   |   |           
+|   |   \---Visitors
+|   |       +---Commands
+|   |       |       CreateVisitorCommand.cs
+|   |       |       DeleteVisitorCommand.cs
+|   |       |       UpdateVisitorCommand.cs
+|   |       |       
+|   |       +---DTOs
+|   |       |       CreateVisitorResponseDto.cs
+|   |       |       DeleteVisitorResponseDto.cs
+|   |       |       GetVisitorByIdDto.cs
+|   |       |       GetVisitorListDto.cs
+|   |       |       UpdateVisitorResponseDto.cs
+|   |       |       
+|   |       +---Profiles
+|   |       |       Mapper.cs
+|   |       |       
+|   |       \---Queries
+|   |               GetVisitorByIdQuery.cs
+|   |               GetVisitorListQuery.cs
+|   |               
+|   |                   
+|   \---Repositories
+|           IHandoverRepository.cs
+|           IPermissionRepository.cs
+|           IReportRepository.cs
+|           IRolePermissionRepository.cs
+|           IRoleRepository.cs
+|           IShiftRepository.cs
+|           IUserRepository.cs
+|           IUserRoleRepository.cs
+|           IVisitorRepository.cs
+|           
++---Core
+|   |   Core.csproj
+|   |   
+|   |   |   
+|   \---Repositories
+|           EfBaseRepository.cs
+|           Entity.cs
+|           IAsyncRepository.cs
+|           IDto.cs
+|           
++---Domain
+|   |   Domain.csproj
+|   |       
+|   +---Entities
+|   |       Handover.cs
+|   |       Permission.cs
+|   |       Report.cs
+|   |       Role.cs
+|   |       RolePermission.cs
+|   |       Shift.cs
+|   |       User.cs
+|   |       UserRole.cs
+|   |       Visitor.cs
+|   |       
+|   +---Enums
+|   |       HandoverStatus.cs
+|   |       ReportStatus.cs
+|   |       VisitorType.cs
+|   |                   
++---Persistence
+|   |   Persistence.csproj
+|   |   PersistenceServiceRegistration.cs
+|   |                        
+|   +---Contexts
+|   |       ShiftTrackingDbContext.cs
+|   |       
+|   +---EntityConfigurations
+|   |       HandoverConfiguration.cs
+|   |       ReportConfiguration.cs
+|   |       RoleConfiguration.cs
+|   |       ShiftConfiguration.cs
+|   |       UserConfiguration.cs
+|   |       UserRoleConfiguration.cs
+|   |       VisitorConfiguration.cs
+|   |       
+|   +---Migrations
+|   |       20260621182959_Initial.cs
+|   |       20260621182959_Initial.Designer.cs
+|   |       20260622050347_ChangedDataTypeOfShiftTimes.cs
+|   |       20260622050347_ChangedDataTypeOfShiftTimes.Designer.cs
+|   |       ShiftTrackingDbContextModelSnapshot.cs
+|   |       
+|   \---Repositories
+|           HandoverRepository.cs
+|           PermissionRepository.cs
+|           ReportRepository.cs
+|           RolePermissionRepository.cs
+|           RoleRepository.cs
+|           ShiftRepository.cs
+|           UserRepository.cs
+|           UserRoleRepository.cs
+|           VisitorRepository.cs
+|           
++---WebApi
+|   |   appsettings.Development.json
+|   |   appsettings.json
+|   |   Program.cs
+|   |   WebApi.csproj
+|   |   WebApi.csproj.user
+|   |   WebApi.http
+|   |   
+|   +---Controllers
+|   |   +---Authentication
+|   |   |       AuthController.cs
+|   |   |       
+|   |   +---Authorization
+|   |   |       PermissionsController.cs
+|   |   |       RolePermissionsController.cs
+|   |   |       RolesController.cs
+|   |   |       UserRolesController.cs
+|   |   |       UsersController.cs
+|   |   |       
+|   |   \---Main
+|   |           HandoversController.cs
+|   |           ReportsController.cs
+|   |           ShiftsController.cs
+|   |           VisitorsController.cs
+|   |           
+|   \---Properties
+|           launchSettings.json
+|           
+\---WebUI
+    |   appsettings.Development.json
+    |   appsettings.json
+    |   notes
+    |   Program.cs
+    |   WebUI.csproj
+    |   WebUI.csproj.user  
+    +---Controllers
+    |       DashboardController.cs
+    |       ShiftsController.cs
+    |       
+    +---Models
+    |       ShiftDto.cs
+    |       
+    +---Properties
+    |       launchSettings.json
+    |       
+    +---Services
+    |   |   DashboardService.cs
+    |   |   HandoverService.cs
+    |   |   ReportService.cs
+    |   |   ShiftServices.cs
+    |   |   VisitorService.cs
+    |   |   
+    |   \---Interfaces
+    |           IDashboardService.cs
+    |           IHandoverService.cs
+    |           IReportService.cs
+    |           IShiftServices.cs
+    |           IVisitorService.cs
+    |           
+    +---ViewModels
+    +---Views
+    |   |   _ViewImports.cshtml
+    |   |   _ViewStart.cshtml
+    |   |   
+    |   +---Dashboard
+    |   |       Index.cshtml
+    |   |       Privacy.cshtml
+    |   |       
+    |   +---Shared
+    |   |       Error.cshtml
+    |   |       _Layout.cshtml
+    |   |       _Layout.cshtml.css
+    |   |       _ValidationScriptsPartial.cshtml
+    |   |       
+    |   \---Shifts
+    |           Create.cshtml
+    |           Create.cshtml.cs
+    |           Index.cshtml
+    |           Index.cshtml.cs
+    |           
+    \---wwwroot
+    

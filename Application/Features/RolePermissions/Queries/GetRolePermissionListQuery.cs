@@ -22,7 +22,7 @@ public class GetRolePermissionListQuery : IRequest<GetRolePermissionListDto>
         {
             var rolePermissions = await _rolePermissionRepository.GetAllAsync();
 
-            var mappedRolePermissions = _mapper.Map<IList<GetRolePermissionByIdDto>>(rolePermissions);
+            var mappedRolePermissions = _mapper.Map<IList<GetRolePermissionByIdDto>>(rolePermissions.Where(q => !q.IsDeleted));
 
             return new GetRolePermissionListDto
             {

@@ -3,6 +3,7 @@ using Application.Features.Permissions.DTOs;
 using Application.Features.Reports.DTOs;
 using Application.Repositories;
 using AutoMapper;
+using HandoverTrackingSystem.Models;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -28,7 +29,7 @@ public class GetPermissionByIdQuery : IRequest<GetPermissionByIdDto>
         public async Task<GetPermissionByIdDto> Handle(GetPermissionByIdQuery request, CancellationToken cancellationToken)
         {
             var permission = await _permissionRepository.GetByIdAsync(request.Id);
-            if (permission == null)
+            if (permission == null && !permission.IsDeleted)
             {
                 throw new NotFoundException($"Permission with Id {request.Id} not found.");
             }

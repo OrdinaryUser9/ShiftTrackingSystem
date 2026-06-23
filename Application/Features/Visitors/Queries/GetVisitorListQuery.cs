@@ -22,7 +22,7 @@ public class GetVisitorListQuery : IRequest<GetVisitorListDto>
         {
             var visitors = await _visitorRepository.GetAllAsync();
 
-            var mappedVisitors = _mapper.Map<IList<GetVisitorByIdDto>>(visitors);
+            var mappedVisitors = _mapper.Map<IList<GetVisitorByIdDto>>(visitors.Where(q => !q.IsDeleted));
 
             return new GetVisitorListDto
             {

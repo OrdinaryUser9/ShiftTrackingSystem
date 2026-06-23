@@ -332,8 +332,8 @@ namespace Persistence.Migrations
                     b.Property<DateOnly>("CreationDate")
                         .HasColumnType("date");
 
-                    b.Property<DateTime>("EndTime")
-                        .HasColumnType("datetime2")
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time")
                         .HasColumnName("EndTime");
 
                     b.Property<bool>("IsDeleted")
@@ -344,8 +344,8 @@ namespace Persistence.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("Name");
 
-                    b.Property<DateTime>("StartTime")
-                        .HasColumnType("datetime2")
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time")
                         .HasColumnName("StartTime");
 
                     b.Property<DateOnly>("UpdateDate")

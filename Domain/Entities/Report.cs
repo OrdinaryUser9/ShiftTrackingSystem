@@ -14,7 +14,6 @@ public class Report : Entity<int>
 
     public ReportStatus Status { get; set; }
 
-
     public int ShiftId { get; set; }
     public virtual Shift Shift { get; set; }
 

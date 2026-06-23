@@ -22,7 +22,7 @@ public class GetUserListQuery : IRequest<GetUserListDto>
         {
             var users = await _userRepository.GetAllAsync();
 
-            var mappedUsers = _mapper.Map<IList<GetUserByIdDto>>(users);
+            var mappedUsers = _mapper.Map<IList<GetUserByIdDto>>(users.Where(q => !q.IsDeleted));
 
             return new GetUserListDto
             {

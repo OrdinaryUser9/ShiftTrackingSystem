@@ -1,9 +1,17 @@
 using Microsoft.EntityFrameworkCore;
+using WebUI.Services;
+using WebUI.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Dependancy Inversion
+builder.Services.AddScoped<IShiftService, ShiftService>();
+
+builder.Services.AddHttpClient();
+
 
 var app = builder.Build();
 
@@ -25,7 +33,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Dashboard}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 

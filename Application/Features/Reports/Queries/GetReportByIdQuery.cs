@@ -2,6 +2,7 @@
 using Application.Features.Reports.DTOs;
 using Application.Repositories;
 using AutoMapper;
+using HandoverTrackingSystem.Models;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -27,7 +28,7 @@ public class GetReportByIdQuery : IRequest<GetReportByIdDto>
         public async Task<GetReportByIdDto> Handle(GetReportByIdQuery request, CancellationToken cancellationToken)
         {
             var report = await _reportRepository.GetByIdAsync(request.Id);
-            if (report == null)
+            if (report == null && !report.IsDeleted)
             {
                 throw new NotFoundException($"Report with Id {request.Id} not found.");
             }
