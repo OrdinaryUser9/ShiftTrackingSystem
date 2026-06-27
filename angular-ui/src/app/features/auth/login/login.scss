@@ -1,0 +1,30 @@
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f0f2f5;
+}
+
+.login-card {
+  width: 400px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+
+  mat-card-title { font-size: 1.4rem; }
+  mat-card-subtitle { margin-top: 4px; }
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.login-btn {
+  margin-top: 8px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

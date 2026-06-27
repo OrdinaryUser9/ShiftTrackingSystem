@@ -29,7 +29,7 @@ public class GetPermissionByIdQuery : IRequest<GetPermissionByIdDto>
         public async Task<GetPermissionByIdDto> Handle(GetPermissionByIdQuery request, CancellationToken cancellationToken)
         {
             var permission = await _permissionRepository.GetByIdAsync(request.Id);
-            if (permission == null && !permission.IsDeleted)
+            if (permission == null || permission.IsDeleted)
             {
                 throw new NotFoundException($"Permission with Id {request.Id} not found.");
             }

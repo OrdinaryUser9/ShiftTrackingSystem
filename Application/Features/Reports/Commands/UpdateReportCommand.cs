@@ -1,22 +1,24 @@
-﻿using Application.Features.Reports.DTOs;
+﻿using Application.Exceptions;
+using Application.Features.Reports.DTOs;
 using Application.Repositories;
 using AutoMapper;
-using HandoverTrackingSystem.Models;
+using Domain.Enums;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Application.Features.Reports.Commands;
 
 public class UpdateReportCommand : IRequest<UpdateReportResponseDto>
 {
     public int Id { get; set; }
+    public string Note { get; set; }
+    public ReportStatus Status { get; set; }
+    // public int ShiftId { get; set; }
 
     class UpdateReportCommandHandler : IRequestHandler<UpdateReportCommand, UpdateReportResponseDto>
     {
         private readonly IReportRepository _reportRepository;
         private readonly IMapper _mapper;
+
         public UpdateReportCommandHandler(IReportRepository reportRepository, IMapper mapper)
         {
             _reportRepository = reportRepository;
@@ -27,9 +29,12 @@ public class UpdateReportCommand : IRequest<UpdateReportResponseDto>
         {
             var report = await _reportRepository.GetByIdAsync(request.Id);
             if (report == null)
-            {
-                throw new ArgumentNullException(nameof(report), "Report cannot be null.");
-            }
+                throw new NotFoundException("Report not found.");
+
+            report.Note = request.Note;
+            report.Status = request.Status;
+            // report.ShiftId = request.ShiftId;
+
             await _reportRepository.UpdateAsync(report);
             return _mapper.Map<UpdateReportResponseDto>(report);
         }

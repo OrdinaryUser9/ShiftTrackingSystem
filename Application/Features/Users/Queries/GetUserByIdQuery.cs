@@ -27,7 +27,7 @@ public class GetUserByIdQuery : IRequest<GetUserByIdDto>
         public async Task<GetUserByIdDto> Handle(GetUserByIdQuery request, CancellationToken cancellationToken)
         {
             var user = await _userRepository.GetByIdAsync(request.Id);
-            if (user == null)
+            if (user == null || user.IsDeleted)
             {
                 throw new NotFoundException($"User with Id {request.Id} not found.");
             }

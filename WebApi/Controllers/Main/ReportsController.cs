@@ -5,6 +5,7 @@ using HandoverTrackingSystem.Models;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Application.Features.Reports.DTOs;
 
 namespace WebApi.Controllers.Main;
 
@@ -26,6 +27,13 @@ public class ReportsController : ControllerBase
         return Ok(report);
     }
 
+    [HttpGet("GetAllVisitors")]
+    public async Task<ActionResult> GetAllVisitors()
+    {
+        var report = await _mediator.Send(new GetReportListQuery());
+        return Ok(report);
+    }
+
     [HttpGet("GetById/{id}")]
     public async Task<ActionResult> GetById(int id)
     {
@@ -33,24 +41,45 @@ public class ReportsController : ControllerBase
         return Ok(report);
     }
 
-    [HttpPost("Create")]
-    public async Task<ActionResult<Report>> Create([FromBody] Report report)
+
+    [HttpGet("GetByCreatorId/{creatorId}")]
+    public async Task<ActionResult> GetByCreatorId(int creatorId)
     {
-        var createdReport = await _mediator.Send(new CreateReportCommand() { Report = report });
-        return Ok(createdReport);
+        var all = await _mediator.Send(new GetReportListQuery());
+        var filtered = all.Items
+            .Where(r => r.CreatorId == creatorId)
+            .ToList();
+        return Ok(filtered);
     }
 
-    [HttpPut("Update")]
-    public async Task<ActionResult<Report>> Updatet([FromBody] Report report)
+    [HttpPost("Create")]
+    public async Task<ActionResult> Create([FromBody] CreateReportResponseDto dto)
     {
-        var updatedReport = await _mediator.Send(new UpdateReportCommand() { Id = report.Id });
-        return Ok(updatedReport);
+        var report = new Report
+        {
+            ReportDate = dto.ReportDate,
+            CreatorId = dto.CreatorId,
+            Note = dto.Note,
+            Status = dto.Status,
+            ShiftId = dto.ShiftId
+        };
+        var result = await _mediator.Send(new CreateReportCommand() { Report = report });
+        return Ok(result);
     }
-    [HttpDelete("Delete")]
-    public async Task<ActionResult<Report>> Delete([FromBody] Report report)
+
+
+    [HttpPut("Update")]
+    public async Task<ActionResult> Update([FromBody] UpdateReportCommand command)
     {
-        var deletedReport = await _mediator.Send(new DeleteReportCommand() { Id = report.Id });
-        return Ok(deletedReport);
+        var result = await _mediator.Send(command);
+        return Ok(result);
+    }
+
+    [HttpDelete("Delete/{id}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        var result = await _mediator.Send(new DeleteReportCommand() { Id = id });
+        return Ok(result);
     }
 
 

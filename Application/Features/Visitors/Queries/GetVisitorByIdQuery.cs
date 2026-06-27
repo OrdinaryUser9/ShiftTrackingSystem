@@ -27,7 +27,7 @@ public class GetVisitorByIdQuery : IRequest<GetVisitorByIdDto>
         public async Task<GetVisitorByIdDto> Handle(GetVisitorByIdQuery request, CancellationToken cancellationToken)
         {
             var visitor = await _visitorRepository.GetByIdAsync(request.Id);
-            if (visitor == null)
+            if (visitor == null || visitor.IsDeleted)
             {
                 throw new NotFoundException($"Visitor with Id {request.Id} not found.");
             }

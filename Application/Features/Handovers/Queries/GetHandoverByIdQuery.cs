@@ -27,7 +27,7 @@ public class GetHandoverByIdQuery : IRequest<GetHandoverByIdDto>
         public async Task<GetHandoverByIdDto> Handle(GetHandoverByIdQuery request, CancellationToken cancellationToken)
         {
             var handover = await _handoverRepository.GetByIdAsync(request.Id);
-            if (handover == null && !handover.IsDeleted)
+            if (handover == null || handover.IsDeleted)
             {
                 throw new NotFoundException($"Handover with Id {request.Id} not found.");
             }

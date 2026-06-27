@@ -1,14 +1,8 @@
-﻿using Application.Exceptions;
-using Application.Features.Shifts.DTOs;
-using Application.Features.Shifts.Queries;
+﻿using Application.Features.Shifts.DTOs;
 using Application.Repositories;
 using AutoMapper;
-using HandoverTrackingSystem.Models;
 using MediatR;
 using ShiftTrackingSystem.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Application.Features.Shifts.Commands;
 

@@ -1,0 +1,115 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <mat-tab-group animationDuration="200ms">
+
+    <!-- RECEIVED TAB -->
+    <mat-tab label="Received ({{ received().length }})">
+      <div class="tab-content">
+        <p *ngIf="received().length === 0" class="empty">No handovers received yet.</p>
+
+        <div *ngFor="let h of received()" class="handover-card">
+          <div class="card-header">
+            <span class="report-link" (click)="goToReport(h.reportId)">
+              <mat-icon>description</mat-icon> Report #{{ h.reportId }}
+            </span>
+            <div class="header-right">
+              <span [class]="'status-chip ' + statusClass(h.status)">
+                {{ statusLabel(h.status) }}
+              </span>
+              <button mat-icon-button color="warn"
+                      title="Delete"
+                      (click)="deleteHandover(h)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="note-block">
+              <span class="label">From</span>
+              <strong>{{ getUserName(h.senderId) }}</strong>
+              <p class="note-text">{{ h.senderNote }}</p>
+            </div>
+            <div class="note-block"
+                 *ngIf="h.status === HandoverStatus.Accepted && h.acceptorNote">
+              <span class="label">Your note</span>
+              <p class="note-text">{{ h.acceptorNote }}</p>
+            </div>
+          </div>
+
+          <ng-container *ngIf="h.status === HandoverStatus.Pending">
+            <div *ngIf="acceptingId() !== h.id" class="pending-actions">
+              <button mat-raised-button color="primary" (click)="startAccept(h)">
+                <mat-icon>check</mat-icon> Accept
+              </button>
+            </div>
+            <div *ngIf="acceptingId() === h.id" class="accept-form">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Your acceptor note</mat-label>
+                <textarea matInput [(ngModel)]="acceptorNote" rows="3"
+                          placeholder="Add your note before accepting..."></textarea>
+              </mat-form-field>
+              <div class="accept-actions">
+                <button mat-stroked-button (click)="cancelAccept()">Cancel</button>
+                <button mat-raised-button color="primary" (click)="confirmAccept(h)">
+                  <mat-icon>check_circle</mat-icon> Confirm Accept
+                </button>
+              </div>
+            </div>
+          </ng-container>
+
+          <div *ngIf="h.status === HandoverStatus.Accepted"
+               class="resolved-badge accepted-badge">
+            <mat-icon>check_circle</mat-icon>
+            <span>Accepted</span>
+            <span *ngIf="h.acceptorNote" class="resolved-note">
+              — {{ h.acceptorNote }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- SENT TAB -->
+    <mat-tab label="Sent ({{ sent().length }})">
+      <div class="tab-content">
+        <p *ngIf="sent().length === 0" class="empty">No handovers sent yet.</p>
+
+        <div *ngFor="let h of sent()" class="handover-card">
+          <div class="card-header">
+            <span class="report-link" (click)="goToReport(h.reportId)">
+              <mat-icon>description</mat-icon> Report #{{ h.reportId }}
+            </span>
+            <div class="header-right">
+              <span [class]="'status-chip ' + statusClass(h.status)">
+                {{ statusLabel(h.status) }}
+              </span>
+              <button mat-icon-button color="warn"
+                      title="Delete"
+                      (click)="deleteHandover(h)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="note-block">
+              <span class="label">Sent to</span>
+              <strong>{{ getUserName(h.acceptorId) }}</strong>
+            </div>
+            <div class="note-block">
+              <span class="label">Your note</span>
+              <p class="note-text">{{ h.senderNote }}</p>
+            </div>
+            <div class="note-block" *ngIf="h.acceptorNote">
+              <span class="label">Acceptor's reply</span>
+              <p class="note-text">{{ h.acceptorNote }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

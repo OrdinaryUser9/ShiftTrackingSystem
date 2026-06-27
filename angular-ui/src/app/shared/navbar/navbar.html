@@ -1,0 +1,16 @@
+<mat-toolbar color="primary">
+  <mat-icon style="margin-right:8px">shield</mat-icon>
+  <span class="app-title">Shift Tracking</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/reports" routerLinkActive="active-nav">
+    <mat-icon>description</mat-icon> Reports
+  </button>
+  <button mat-button routerLink="/handovers" routerLinkActive="active-nav">
+    <mat-icon>swap_horiz</mat-icon> Handovers
+  </button>
+  <span class="divider"></span>
+  <span class="welcome-text">Welcome, {{ authService.getUsername() }}</span>
+  <button mat-icon-button (click)="logout()" title="Logout">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>

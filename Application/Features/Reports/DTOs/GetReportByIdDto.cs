@@ -1,4 +1,5 @@
-﻿using Core;
+﻿using Application.Features.Visitors.DTOs;
+using Core;
 using Domain.Enums;
 using HandoverTrackingSystem.Models;
 using ShiftTrackingSystem.Models;
@@ -19,4 +20,7 @@ public class GetReportByIdDto : IDto
     public ReportStatus Status { get; set; }
 
     public int ShiftId { get; set; }
+
+    // Added this later on
+    public IList<GetVisitorByIdDto> Visitors { get; set; } = [];
 }

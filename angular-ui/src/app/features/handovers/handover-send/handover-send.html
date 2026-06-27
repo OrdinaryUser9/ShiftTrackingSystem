@@ -1,0 +1,94 @@
+<app-navbar></app-navbar>
+
+<div class="container" *ngIf="!loading; else spinner">
+
+  <!-- Report summary -->
+  <div class="back-row">
+    <button mat-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon> Back to Reports
+    </button>
+    <span class="page-title">Hand Over Report #{{ reportId }}</span>
+  </div>
+
+  <div class="report-card" *ngIf="report() as r">
+    <div class="report-card-header">
+      <span class="report-id">Report #{{ reportId }}</span>
+      <span [class]="'status-chip status-' + r.status">{{ statusLabel(r.status) }}</span>
+    </div>
+
+    <div class="report-meta">
+      <span><mat-icon class="meta-icon">calendar_today</mat-icon> {{ r.reportDate | date:'dd MMM yyyy, HH:mm' }}</span>
+    </div>
+
+    <mat-divider style="margin: 12px 0"></mat-divider>
+
+    <div class="report-note">
+      <span class="field-label">Note</span>
+      <p>{{ r.note || '—' }}</p>
+    </div>
+
+    <ng-container *ngIf="r.visitors && r.visitors.length > 0">
+      <mat-divider style="margin: 12px 0"></mat-divider>
+      <span class="field-label">Attendees ({{ r.visitors.length }})</span>
+      <div class="attendee-list">
+        <div *ngFor="let v of r.visitors" class="attendee-item">
+          <mat-icon class="attendee-icon">person</mat-icon>
+          <span class="attendee-name">{{ v.fullName }}</span>
+          <span class="attendee-type">{{ visitorTypeLabel(v.visitorType) }}</span>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <mat-divider style="margin: 28px 0"></mat-divider>
+
+  <!-- Handover form -->
+  <h3 class="section-title"><mat-icon>send</mat-icon> Select Recipient & Note</h3>
+
+  <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 8px">
+    <mat-label>Search by name or email</mat-label>
+    <mat-icon matPrefix style="margin-right:8px">search</mat-icon>
+    <input matInput [(ngModel)]="userSearch" placeholder="Type to filter..." />
+  </mat-form-field>
+
+  <form [formGroup]="form" class="send-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Recipient</mat-label>
+      <mat-select formControlName="acceptorId">
+        <mat-option *ngFor="let u of filteredUsers()" [value]="u.id">
+          {{ u.fullName }} — {{ u.email }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('acceptorId')?.hasError('required')">
+        Please select a recipient
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Your handover note</mat-label>
+      <textarea matInput formControlName="senderNote" rows="4"
+                placeholder="Describe current status, pending tasks, anything the recipient should know...">
+      </textarea>
+      <mat-error *ngIf="form.get('senderNote')?.hasError('required')">
+        Note is required
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-stroked-button type="button" (click)="goBack()">Cancel</button>
+      <button mat-raised-button color="primary"
+              [disabled]="form.invalid || sending"
+              (click)="send()">
+        <mat-icon>send</mat-icon>
+        {{ sending ? 'Sending...' : 'Hand Over Report' }}
+      </button>
+    </div>
+  </form>
+
+</div>
+
+<ng-template #spinner>
+  <div class="spinner-wrapper">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+</ng-template>

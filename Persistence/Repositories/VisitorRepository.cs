@@ -1,6 +1,7 @@
 ﻿using Application.Repositories;
 using Core.Repositories;
 using HandoverTrackingSystem.Models;
+using Microsoft.EntityFrameworkCore;
 using Persistence.Contexts;
 using ShiftTrackingSystem.Models;
 using System;

@@ -10,7 +10,7 @@ namespace Application.Features.Handovers.DTOs;
 
 public class GetHandoverByIdDto : IDto
 {
-    public int HandoverId { get; set; }
+    public int ReportId { get; set; }
 
     public int AcceptorId { get; set; }
     public string AcceptorNote { get; set; }

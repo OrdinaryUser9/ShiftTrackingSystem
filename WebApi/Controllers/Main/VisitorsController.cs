@@ -6,6 +6,7 @@ using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShiftTrackingSystem.Models;
+using Application.Features.Visitors.DTOs;
 
 namespace WebApi.Controllers.Main;
 
@@ -35,10 +36,19 @@ public class VisitorsController : ControllerBase
     }
 
     [HttpPost("Create")]
-    public async Task<ActionResult<Visitor>> Create([FromBody] Visitor visitor)
+    public async Task<ActionResult> Create([FromBody] CreateVisitorResponseDto dto)
     {
-        var createdVisitor = await _mediator.Send(new CreateVisitorCommand() { Visitor = visitor });
-        return Ok(createdVisitor);
+        var visitor = new Visitor
+        {
+            FullName = dto.FullName,
+            DocumentName = dto.DocumentName,
+            VisitorType = dto.VisitorType,
+            EntryTime = dto.EntryTime,
+            LeaveTime = dto.LeaveTime,
+            ReportId = dto.ReportId
+        };
+        var result = await _mediator.Send(new CreateVisitorCommand() { Visitor = visitor });
+        return Ok(result);
     }
 
     [HttpPut("Update")]
@@ -47,10 +57,11 @@ public class VisitorsController : ControllerBase
         var updatedVisitor = await _mediator.Send(new UpdateVisitorCommand() { Id = visitor.Id });
         return Ok(updatedVisitor);
     }
-    [HttpDelete("Delete")]
-    public async Task<ActionResult<Visitor>> Delete([FromBody] Visitor visitor)
+
+    [HttpDelete("Delete/{id}")]
+    public async Task<ActionResult<Visitor>> Delete(int id)
     {
-        var deletedVisitor = await _mediator.Send(new DeleteVisitorCommand() { Id = visitor.Id });
+        var deletedVisitor = await _mediator.Send(new DeleteVisitorCommand() { Id = id });
         return Ok(deletedVisitor);
     }
 }

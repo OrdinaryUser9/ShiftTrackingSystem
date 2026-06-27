@@ -28,7 +28,7 @@ public class GetRolePermissionByIdQuery : IRequest<GetRolePermissionByIdDto>
         public async Task<GetRolePermissionByIdDto> Handle(GetRolePermissionByIdQuery request, CancellationToken cancellationToken)
         {
             var rolePermission = await _rolePermissionRepository.GetByIdAsync(request.Id);
-            if (rolePermission == null && !rolePermission.IsDeleted)
+            if (rolePermission == null || rolePermission.IsDeleted)
             {
                 throw new NotFoundException($"RolePermission with Id {request.Id} not found.");
             }

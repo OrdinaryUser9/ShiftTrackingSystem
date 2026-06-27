@@ -66,6 +66,6 @@ public class EfBaseRepository<TEntity, TEntityId, TContext> : IAsyncRepository<T
 
     public async Task<TEntity> GetByIdAsync(TEntityId id)
     {
-        return await Query().SingleOrDefaultAsync(e => e.Id.Equals(id) && !e.IsDeleted);
+        return await Query().SingleOrDefaultAsync(r => r.Id.Equals(id) && !r.IsDeleted);
     }
 }

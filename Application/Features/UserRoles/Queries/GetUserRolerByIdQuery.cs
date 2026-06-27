@@ -28,7 +28,7 @@ public class GetUserRoleByIdQuery : IRequest<GetUserRoleByIdDto>
         public async Task<GetUserRoleByIdDto> Handle(GetUserRoleByIdQuery request, CancellationToken cancellationToken)
         {
             var userRole = await _userRoleRepository.GetByIdAsync(request.Id);
-            if (userRole == null && !userRole.IsDeleted)
+            if (userRole == null || userRole.IsDeleted)
             {
                 throw new NotFoundException($"UserRole with Id {request.Id} not found.");
             }

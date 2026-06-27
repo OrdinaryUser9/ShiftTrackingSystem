@@ -1,0 +1,71 @@
+.container {
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.full-width { width: 100%; }
+
+.shift-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+.section-hint {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.empty-hint {
+  font-size: 13px;
+  color: #bbb;
+  padding: 12px 0;
+}
+
+.search-field { margin-bottom: 8px; }
+
+.guest-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+
+  mat-form-field { flex: 1; min-width: 150px; }
+  button { height: 56px; }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.type-chip {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: inline-block;
+
+  &.type-0 { background: #e3f2fd; color: #1565c0; }
+  &.type-1 { background: #fff3e0; color: #e65100; }
+  &.type-2 { background: #f3e5f5; color: #6a1b9a; }
+}

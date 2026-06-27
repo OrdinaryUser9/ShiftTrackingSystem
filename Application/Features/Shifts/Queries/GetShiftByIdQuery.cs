@@ -28,7 +28,7 @@ public class GetShiftByIdQuery : IRequest<GetShiftByIdDto>
         public async Task<GetShiftByIdDto> Handle(GetShiftByIdQuery request, CancellationToken cancellationToken)
         {
             var shift = await _shiftRepository.GetByIdAsync(request.Id);
-            if (shift == null && !shift.IsDeleted)
+            if (shift == null || shift.IsDeleted)
             {
                 throw new NotFoundException($"Shift with Id {request.Id} not found.");
             }

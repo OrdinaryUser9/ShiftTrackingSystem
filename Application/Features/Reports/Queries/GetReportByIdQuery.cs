@@ -27,8 +27,8 @@ public class GetReportByIdQuery : IRequest<GetReportByIdDto>
 
         public async Task<GetReportByIdDto> Handle(GetReportByIdQuery request, CancellationToken cancellationToken)
         {
-            var report = await _reportRepository.GetByIdAsync(request.Id);
-            if (report == null && !report.IsDeleted)
+            var report = await _reportRepository.GetByIdWithVisitorsAsync(request.Id);
+            if (report == null || report.IsDeleted)
             {
                 throw new NotFoundException($"Report with Id {request.Id} not found.");
             }

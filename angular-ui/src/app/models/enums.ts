@@ -1,0 +1,16 @@
+export enum ReportStatus {
+  IsDraft = 0,
+  IsApproved = 1,
+  IsSubmitted = 2
+}
+
+export enum VisitorType {
+  Employee = 0,
+  Contractor = 1,
+  Visitor = 2
+}
+
+export enum HandoverStatus {
+  Pending = 0,
+  Accepted = 1
+}

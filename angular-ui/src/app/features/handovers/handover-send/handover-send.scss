@@ -1,0 +1,109 @@
+.container {
+  padding: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.back-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.page-title { font-size: 1.1rem; font-weight: 600; }
+
+.report-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.report-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.report-id { font-weight: 600; font-size: 1rem; }
+
+.report-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+
+  span { display: flex; align-items: center; gap: 4px; }
+}
+
+.meta-icon { font-size: 16px; width: 16px; height: 16px; }
+
+.report-note p { margin: 4px 0 0; color: #444; line-height: 1.5; }
+
+.field-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #999;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.attendee-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+
+.attendee-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #444;
+}
+
+.attendee-icon { font-size: 16px; width: 16px; height: 16px; color: #999; }
+.attendee-name { flex: 1; }
+.attendee-type {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #f3f3f3;
+  color: #666;
+}
+
+.status-chip {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 12px;
+
+  &.status-0 { background: #e3f2fd; color: #1565c0; }
+  &.status-1 { background: #e8f5e9; color: #2e7d32; }
+  &.status-2 { background: #fff3e0; color: #e65100; }
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 12px;
+}
+
+.full-width { width: 100%; }
+
+.send-form { display: flex; flex-direction: column; gap: 4px; }
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.spinner-wrapper { display: flex; justify-content: center; padding: 80px; }

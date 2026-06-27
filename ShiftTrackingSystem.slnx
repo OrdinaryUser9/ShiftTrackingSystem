@@ -4,5 +4,4 @@
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Persistence/Persistence.csproj" />
   <Project Path="WebApi/WebApi.csproj" />
-  <Project Path="WebUI/WebUI.csproj" />
 </Solution>
