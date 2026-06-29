@@ -3,6 +3,6 @@
 public enum ReportStatus
 {
     IsDraft = 0,
-    IsApproved = 1,
-    IsSubmitted = 2
+    IsSubmitted = 1,
+    IsApproved = 2
 }

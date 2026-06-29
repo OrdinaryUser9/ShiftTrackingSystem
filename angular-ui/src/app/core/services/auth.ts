@@ -26,7 +26,8 @@ export class AuthService {
     return this.http.post<LoginResponse>(`${this.apiUrl}/Login`, request).pipe(
       tap(response => {
         if (response.isAuthorized) {
-          sessionStorage.setItem('user', JSON.stringify(response));
+          console.log(response);
+          sessionStorage.setItem('user', JSON.stringify(response)); 
         }
       })
     );

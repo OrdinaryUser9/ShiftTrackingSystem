@@ -13,7 +13,7 @@ public class Mapper : Profile
     public Mapper()
     {
         CreateMap<UserLoginDto, User>().ReverseMap();
-
+        CreateMap<UserLoginResponseDto, User>().ReverseMap();
 
         //CreateMap<IList<User>, UserList>()
         //    .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src));

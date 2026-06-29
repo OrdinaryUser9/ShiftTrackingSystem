@@ -1,4 +1,5 @@
-﻿using Application.Features.Visitors.DTOs;
+﻿using Application.Features.Handovers.DTOs;
+using Application.Features.Visitors.DTOs;
 using Core;
 using Domain.Enums;
 using HandoverTrackingSystem.Models;
@@ -23,4 +24,7 @@ public class GetReportByIdDto : IDto
 
     // Added this later on
     public IList<GetVisitorByIdDto> Visitors { get; set; } = [];
+
+    // Added this very later on
+    public GetHandoverByIdDto Handover { get; set; }
 }

@@ -70,6 +70,11 @@ export class ReportListComponent implements OnInit {
     }
   }
 
+  isSubmitted(report: Report): boolean {
+  return report.status === ReportStatus.IsSubmitted 
+      || report.status === ReportStatus.IsApproved;
+}
+
   goToCreate():              void { this.router.navigate(['/reports/create']); }
   onEdit(report: Report):    void { this.router.navigate(['/reports/edit', report.id]); }
   onHandover(report: Report): void { this.router.navigate(['/handovers/send', report.id]); }

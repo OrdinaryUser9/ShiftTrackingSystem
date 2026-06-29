@@ -1,16 +1,24 @@
-<mat-toolbar color="primary">
-  <mat-icon style="margin-right:8px">shield</mat-icon>
-  <span class="app-title">Shift Tracking</span>
-  <span class="spacer"></span>
-  <button mat-button routerLink="/reports" routerLinkActive="active-nav">
-    <mat-icon>description</mat-icon> Reports
-  </button>
-  <button mat-button routerLink="/handovers" routerLinkActive="active-nav">
-    <mat-icon>swap_horiz</mat-icon> Handovers
-  </button>
-  <span class="divider"></span>
-  <span class="welcome-text">Welcome, {{ authService.getUsername() }}</span>
-  <button mat-icon-button (click)="logout()" title="Logout">
-    <mat-icon>logout</mat-icon>
-  </button>
-</mat-toolbar>
+<nav class="navbar">
+  <div class="navbar-left">
+    <mat-icon class="brand-icon">shield</mat-icon>
+    <span class="brand-title">Shift Tracking</span>
+  </div>
+
+  <div class="navbar-tabs">
+    <a routerLink="/reports" routerLinkActive="tab-active" class="tab">
+      <mat-icon>description</mat-icon>
+      <span>Reports</span>
+    </a>
+    <a routerLink="/handovers" routerLinkActive="tab-active" class="tab">
+      <mat-icon>swap_horiz</mat-icon>
+      <span>Handovers</span>
+    </a>
+  </div>
+
+  <div class="navbar-right">
+    <span class="welcome-text">Welcome, {{ authService.getUsername() }}</span>
+    <button mat-icon-button (click)="logout()" title="Logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</nav>

@@ -31,9 +31,11 @@ public class UpdateReportCommand : IRequest<UpdateReportResponseDto>
             if (report == null)
                 throw new NotFoundException("Report not found.");
 
+            if (report.Status == ReportStatus.IsSubmitted)
+                throw new InvalidOperationException("Submitted reports cannot be edited.");
+
             report.Note = request.Note;
             report.Status = request.Status;
-            // report.ShiftId = request.ShiftId;
 
             await _reportRepository.UpdateAsync(report);
             return _mapper.Map<UpdateReportResponseDto>(report);

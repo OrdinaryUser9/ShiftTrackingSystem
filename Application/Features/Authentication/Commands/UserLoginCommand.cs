@@ -11,11 +11,11 @@ using System.Text;
 
 namespace Application.Features.Authentication.Commands;
 
-public class UserLoginCommand : IRequest<UserLoginDto>
+public class UserLoginCommand : IRequest<UserLoginResponseDto>
 {
     public UserLoginDto UserLoginDto { get; set; }
 
-    class UserLoginCommandHandler : IRequestHandler<UserLoginCommand, UserLoginDto>
+    class UserLoginCommandHandler : IRequestHandler<UserLoginCommand, UserLoginResponseDto>
     {
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
@@ -24,7 +24,7 @@ public class UserLoginCommand : IRequest<UserLoginDto>
             _userRepository = userRepository;
             _mapper = mapper;
         }
-        public async Task<UserLoginDto> Handle(UserLoginCommand request, CancellationToken cancellationToken)
+        public async Task<UserLoginResponseDto> Handle(UserLoginCommand request, CancellationToken cancellationToken)
         {
             var user = await _userRepository.GetByEmailAsync(request.UserLoginDto.Email);
             if (user == null)
@@ -37,7 +37,7 @@ public class UserLoginCommand : IRequest<UserLoginDto>
             {
                 throw new NotFoundException("Wrong email or password");
             }
-            var mappedUser = _mapper.Map<UserLoginDto>(user);
+            var mappedUser = _mapper.Map<UserLoginResponseDto>(user);
             mappedUser.IsAuthorized = checkedUser;
 
             return mappedUser;

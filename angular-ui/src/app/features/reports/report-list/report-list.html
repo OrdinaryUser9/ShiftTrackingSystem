@@ -38,13 +38,22 @@
     <th mat-header-cell *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let r">
       <div class="actions-cell">
-        <button mat-icon-button (click)="onHandover(r)" title="Hand Over" style="color: #7b1fa2">
+        <button mat-icon-button
+                (click)="onHandover(r)"
+                title="Hand Over"
+                style="color: #7b1fa2"
+                [disabled]="isSubmitted(r)">
           <mat-icon>swap_horiz</mat-icon>
         </button>
-        <button mat-icon-button color="primary" (click)="onEdit(r)" title="Edit">
+        <button mat-icon-button color="primary"
+                (click)="onEdit(r)"
+                title="Edit"
+                [disabled]="isSubmitted(r)">
           <mat-icon>edit</mat-icon>
         </button>
-        <button mat-icon-button color="warn" (click)="onDelete(r)" title="Delete">
+        <button mat-icon-button color="warn"
+                (click)="onDelete(r)"
+                title="Delete">
           <mat-icon>delete</mat-icon>
         </button>
       </div>

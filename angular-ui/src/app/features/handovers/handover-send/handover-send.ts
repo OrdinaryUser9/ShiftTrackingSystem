@@ -40,7 +40,7 @@ export class HandoverSendComponent implements OnInit {
 
   report   = signal<Report | null>(null);
   users    = signal<User[]>([]);
-  loading  = true;
+  loading  = signal(true);
   sending  = false;
   userSearch = '';
 
@@ -67,8 +67,11 @@ export class HandoverSendComponent implements OnInit {
     });
 
     this.reportService.getById(this.reportId).subscribe({
-      next:  r  => { this.report.set(r); this.loading = false; },
-      error: () => { this.loading = false; this.snackBar.open('Failed to load report.', 'Close', { duration: 3000 }); }
+      next:  r  => { this.report.set(r); this.loading.set(false); },
+      error: () => {
+        this.loading.set(false);
+        this.snackBar.open('Failed to load report.', 'Close', { duration: 3000 });
+      }
     });
 
     this.userService.getAll().subscribe({

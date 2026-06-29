@@ -1,6 +1,7 @@
 ﻿using Application.Features.Handovers.DTOs;
 using Application.Repositories;
 using AutoMapper;
+using Domain.Enums;
 using HandoverTrackingSystem.Models;
 using MediatR;
 
@@ -13,21 +14,39 @@ public class CreateHandoverCommand : IRequest<CreateHandoverResponseDto>
     class CreateHandoverCommandHandler : IRequestHandler<CreateHandoverCommand, CreateHandoverResponseDto>
     {
         private readonly IHandoverRepository _handoverRepository;
+        private readonly IReportRepository _reportRepository;
         private readonly IMapper _mapper;
-        public CreateHandoverCommandHandler(IHandoverRepository handoverRepository, IMapper mapper)
+
+        public CreateHandoverCommandHandler(
+            IHandoverRepository handoverRepository,
+            IReportRepository reportRepository,
+            IMapper mapper)
         {
             _handoverRepository = handoverRepository;
+            _reportRepository = reportRepository;
             _mapper = mapper;
         }
-        public async Task<CreateHandoverResponseDto> Handle(CreateHandoverCommand request, CancellationToken cancellationToken)
+
+        public async Task<CreateHandoverResponseDto> Handle(
+            CreateHandoverCommand request,
+            CancellationToken cancellationToken)
         {
-            var Handover = request.Handover;
-            if (Handover == null)
+            var handover = request.Handover;
+            if (handover == null)
+                throw new ArgumentNullException(nameof(handover), "Handover cannot be null.");
+
+            // Save the handover
+            await _handoverRepository.AddAsync(handover);
+
+            // Change report status to IsSubmitted
+            var report = await _reportRepository.GetByIdAsync(handover.ReportId);
+            if (report != null)
             {
-                throw new ArgumentNullException(nameof(Handover), "Handover cannot be null.");
+                report.Status = ReportStatus.IsSubmitted;
+                await _reportRepository.UpdateAsync(report);
             }
-            await _handoverRepository.AddAsync(Handover);
-            return _mapper.Map<CreateHandoverResponseDto>(Handover);
+
+            return _mapper.Map<CreateHandoverResponseDto>(handover);
         }
     }
 }

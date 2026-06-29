@@ -27,13 +27,6 @@ public class ReportsController : ControllerBase
         return Ok(report);
     }
 
-    [HttpGet("GetAllVisitors")]
-    public async Task<ActionResult> GetAllVisitors()
-    {
-        var report = await _mediator.Send(new GetReportListQuery());
-        return Ok(report);
-    }
-
     [HttpGet("GetById/{id}")]
     public async Task<ActionResult> GetById(int id)
     {

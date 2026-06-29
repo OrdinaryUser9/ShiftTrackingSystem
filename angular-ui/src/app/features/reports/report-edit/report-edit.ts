@@ -18,16 +18,18 @@ import { UserService } from '../../../core/services/user';
 import { VisitorService } from '../../../core/services/visitor';
 import { AuthService } from '../../../core/services/auth';
 import { NavbarComponent } from '../../../shared/navbar/navbar';
+import { ReportStatus } from '../../../models/enums';
 
 import { User } from '../../../models/user.model';
-import { VisitorType } from '../../../models/enums';
+import { VisitorType} from '../../../models/enums';
 
 export interface AttendeeRow {
-  id?: number;
+  id?: number;           // undefined = not yet in DB
   fullName: string;
   documentName: string;
   visitorType: VisitorType;
   isEmployee: boolean;
+  pendingDelete?: boolean; // staged for deletion
 }
 
 @Component({
@@ -52,6 +54,9 @@ export class ReportEditComponent implements OnInit {
 
   allUsers  = signal<User[]>([]);
   attendees = signal<AttendeeRow[]>([]);
+
+  reportStatus = signal<number>(0);
+  ReportStatus = ReportStatus;
 
   userSearch = '';
 
@@ -85,28 +90,38 @@ export class ReportEditComponent implements OnInit {
     });
   }
 
+
   ngOnInit(): void {
-    this.reportId = Number(this.route.snapshot.paramMap.get('id'));
+      this.reportId = Number(this.route.snapshot.paramMap.get('id')); // ← was missing
 
-    this.reportService.getById(this.reportId).subscribe({
-      next: r => {
-        this.noteForm.patchValue({ note: r.note });
-        const existing: AttendeeRow[] = (r.visitors ?? []).map(v => ({
-          id:           v.id,
-          fullName:     v.fullName,
-          documentName: v.documentName,
-          visitorType:  v.visitorType,
-          isEmployee:   v.visitorType === VisitorType.Employee
-        }));
-        this.attendees.set(existing);
-      },
-      error: () => this.snackBar.open('Failed to load report.', 'Close', { duration: 3000 })
-    });
+      this.reportService.getById(this.reportId).subscribe({
+        next: r => {
+          this.reportStatus.set(r.status);
+          this.noteForm.patchValue({ note: r.note });
 
-    this.userService.getAll().subscribe({
-      next: data => this.allUsers.set(data)
+          if (r.status === ReportStatus.IsSubmitted || r.status === ReportStatus.IsApproved) {
+            this.noteForm.disable();
+            this.guestForm.disable();
+          }
+
+          this.attendees.set(
+            (r.visitors ?? []).map(v => ({
+              id:           v.id,
+              fullName:     v.fullName,
+              documentName: v.documentName,
+              visitorType:  v.visitorType,
+              isEmployee:   v.visitorType === VisitorType.Employee
+            }))
+          );
+        },
+        error: () => this.snackBar.open('Failed to load report.', 'Close', { duration: 3000 })
+      });
+
+      this.userService.getAll().subscribe({ // ← was also missing
+        next: data => this.allUsers.set(data)
     });
-  }
+}
+  
 
   filteredUsers(): User[] {
     const q = this.userSearch.toLowerCase().trim();
@@ -118,74 +133,57 @@ export class ReportEditComponent implements OnInit {
     );
   }
 
+  // An employee counts as "added" if they're in the list and NOT staged for deletion
   isAdded(user: User): boolean {
-    return this.attendees().some(a => a.isEmployee && a.documentName === user.badgeCode);
+    return this.attendees().some(
+      a => a.isEmployee && a.documentName === user.badgeCode && !a.pendingDelete
+    );
   }
 
+  // Stage employee — no API call yet
   addEmployee(user: User): void {
     if (this.isAdded(user)) return;
-    const now = new Date().toISOString();
-    this.visitorService.create({
+    this.attendees.update(list => [...list, {
       fullName:     user.fullName,
       documentName: user.badgeCode ?? '',
       visitorType:  VisitorType.Employee,
-      entryTime:    now,
-      leaveTime:    now,
-      reportId:     this.reportId
-    }).subscribe({
-      next: (saved: any) => {
-        this.attendees.update(list => [...list, {
-          id:           saved.id,
-          fullName:     user.fullName,
-          documentName: user.badgeCode ?? '',
-          visitorType:  VisitorType.Employee,
-          isEmployee:   true
-        }]);
-        this.snackBar.open(`${user.fullName} added.`, 'Close', { duration: 2000 });
-      },
-      error: () => this.snackBar.open('Failed to add employee.', 'Close', { duration: 3000 })
-    });
+      isEmployee:   true
+      // id is undefined — will be created on Save
+    }]);
   }
 
+  // Stage guest — no API call yet
   addGuest(): void {
     if (this.guestForm.invalid) return;
-    const now = new Date().toISOString();
     const val = this.guestForm.value;
-    this.visitorService.create({
+    this.attendees.update(list => [...list, {
       fullName:     val.fullName,
       documentName: val.documentName,
       visitorType:  val.visitorType,
-      entryTime:    now,
-      leaveTime:    now,
-      reportId:     this.reportId
-    }).subscribe({
-      next: (saved: any) => {
-        this.attendees.update(list => [...list, {
-          id:           saved.id,
-          fullName:     val.fullName,
-          documentName: val.documentName,
-          visitorType:  val.visitorType,
-          isEmployee:   false
-        }]);
-        this.guestForm.reset({ visitorType: VisitorType.Visitor });
-        this.snackBar.open('Guest added.', 'Close', { duration: 2000 });
-      },
-      error: () => this.snackBar.open('Failed to add guest.', 'Close', { duration: 3000 })
+      isEmployee:   false
+    }]);
+    this.guestForm.reset({ visitorType: VisitorType.Visitor });
+  }
+
+  // Stage removal — just mark or remove from list, no API call yet
+  removeAttendee(index: number): void {
+    this.attendees.update(list => {
+      const row = list[index];
+      if (row.id) {
+        // Existing in DB — mark for deletion
+        return list.map((a, i) =>
+          i === index ? { ...a, pendingDelete: true } : a
+        );
+      } else {
+        // Not yet in DB — just remove from staging list
+        return list.filter((_, i) => i !== index);
+      }
     });
   }
 
-  removeAttendee(row: AttendeeRow, index: number): void {
-    if (row.id) {
-      this.visitorService.delete(row.id).subscribe({
-        next:  () => {
-          this.attendees.update(list => list.filter((_, i) => i !== index));
-          this.snackBar.open('Removed.', 'Close', { duration: 2000 });
-        },
-        error: () => this.snackBar.open('Failed to remove.', 'Close', { duration: 3000 })
-      });
-    } else {
-      this.attendees.update(list => list.filter((_, i) => i !== index));
-    }
+  // Visible attendees (hide pending-delete rows from the table)
+  visibleAttendees(): AttendeeRow[] {
+    return this.attendees().filter(a => !a.pendingDelete);
   }
 
   typeLabel(type: VisitorType): string {
@@ -204,17 +202,53 @@ export class ReportEditComponent implements OnInit {
     }
   }
 
-  onSaveReport(): void {
+  // Save everything at once
+  async onSaveChanges(): Promise<void> {
     if (this.noteForm.invalid) return;
     this.saving = true;
-    this.reportService.update({
-      id:     this.reportId,
-      note:   this.noteForm.value.note,
-      status: 0
-    }).subscribe({
-      next:  () => { this.saving = false; this.snackBar.open('Report saved.', 'Close', { duration: 3000 }); },
-      error: () => { this.saving = false; this.snackBar.open('Failed to save.', 'Close', { duration: 3000 }); }
-    });
+    const now = new Date().toISOString();
+
+    try {
+      // 1. Save note
+      await this.reportService.update({
+        id:     this.reportId,
+        note:   this.noteForm.value.note,
+        status: 0
+      }).toPromise();
+
+      // 2. Delete staged removals
+      const toDelete = this.attendees().filter(a => a.pendingDelete && a.id);
+      for (const a of toDelete) {
+        await this.visitorService.delete(a.id!).toPromise();
+      }
+
+      // 3. Create new attendees (no id = not yet in DB)
+      const toCreate = this.attendees().filter(a => !a.id && !a.pendingDelete);
+      for (const a of toCreate) {
+        await this.visitorService.create({
+          fullName:     a.fullName,
+          documentName: a.documentName,
+          visitorType:  a.visitorType,
+          entryTime:    now,
+          leaveTime:    now,
+          reportId:     this.reportId
+        }).toPromise();
+      }
+
+      this.snackBar.open('Changes saved.', 'Close', { duration: 3000 });
+      // Reload to get fresh state from DB
+      this.router.navigate(['/reports/edit', this.reportId]);
+
+    } catch {
+      this.snackBar.open('Failed to save changes.', 'Close', { duration: 3000 });
+    } finally {
+      this.saving = false;
+    }
+  }
+
+  get isSubmitted(): boolean {
+    return this.reportStatus() === ReportStatus.IsSubmitted
+        || this.reportStatus() === ReportStatus.IsApproved;
   }
 
   goBack(): void { this.router.navigate(['/reports']); }

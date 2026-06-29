@@ -21,11 +21,10 @@ public class AuthController : ControllerBase
     [HttpPost("Login")]
     public async Task<ActionResult> Login([FromBody] UserLoginDto UserLoginDto)
     {
-        //return Ok(new { Token = "your_generated_jwt_token" });
         UserLoginCommand loginCommand = new() { UserLoginDto = UserLoginDto };
-        UserLoginDto result = await _mediator.Send(loginCommand);
+        UserLoginResponseDto result = await _mediator.Send(loginCommand);
 
-        if(result.IsAuthorized == false) { return NotFound(); }
+        if (result.IsAuthorized == false) { return NotFound(); }
 
         return Ok(result);
     }

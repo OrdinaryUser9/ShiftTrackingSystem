@@ -1,7 +1,6 @@
 <app-navbar></app-navbar>
 
-<div class="container" *ngIf="!loading; else spinner">
-
+<div class="container" *ngIf="!loading(); else spinner">
   <!-- Report summary -->
   <div class="back-row">
     <button mat-button (click)="goBack()">

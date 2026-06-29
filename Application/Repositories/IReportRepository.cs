@@ -9,4 +9,5 @@ namespace Application.Repositories;
 public interface IReportRepository : IAsyncRepository<Report, int>
 {
     public Task<Report> GetByIdWithVisitorsAsync(int id);
+    public Task<Report> GetByIdWithVisitorsAndHandoverAsync(int id);
 }

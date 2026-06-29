@@ -28,7 +28,7 @@ public class DeleteVisitorCommand : IRequest<DeleteVisitorResponseDto>
             var visitor = await _visitorRepository.GetByIdAsync(request.Id);
             if (visitor == null)
             {
-                throw new NotFoundException("Couldn't find it, sorry");
+                throw new NotFoundException("Couldn't delete your visitor, sorry");
             }
             await _visitorRepository.DeleteAsync(visitor);
             return _mapper.Map<DeleteVisitorResponseDto>(visitor);
