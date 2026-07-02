@@ -3,9 +3,6 @@ using Core.Repositories;
 using HandoverTrackingSystem.Models;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Contexts;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Persistence.Repositories;
 
@@ -25,11 +22,20 @@ public class ReportRepository : EfBaseRepository<Report, int, ShiftTrackingDbCon
             .SingleOrDefaultAsync(r => r.Id == id && !r.IsDeleted);
     }
 
-    public async Task<Report> GetByIdWithVisitorsAndHandoverAsync(int id)
+    //public async Task<Report> GetByIdWithVisitorsAndHandoverAsync(int id)
+    //{
+    //    return await _context.Reports
+    //        .Include(r => r.Visitors.Where(v => !v.IsDeleted))
+    //        .Include(r => r.Handover)
+    //        .SingleOrDefaultAsync(r => r.Id == id && !r.IsDeleted);
+    //}
+
+    public async Task<ICollection<Report>> GetAllWithHandoversAsync()
     {
         return await _context.Reports
+            .Include(r => r.Handover)
             .Include(r => r.Visitors.Where(v => !v.IsDeleted))
-            .Include(r => r.Handovers)
-            .SingleOrDefaultAsync(r => r.Id == id && !r.IsDeleted);
+            .Where(r => !r.IsDeleted)
+            .ToListAsync();
     }
 }

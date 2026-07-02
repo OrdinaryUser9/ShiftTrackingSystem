@@ -17,6 +17,6 @@ public class Report : Entity<int>
     public int ShiftId { get; set; }
     public virtual Shift Shift { get; set; }
 
-    public virtual ICollection<Handover> Handovers { get; set; } = [];
+    public virtual Handover Handover { get; set; }        // changed
     public virtual ICollection<Visitor> Visitors { get; set; } = [];
 }

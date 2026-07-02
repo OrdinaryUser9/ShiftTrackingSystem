@@ -1,13 +1,11 @@
 ﻿using Core.Repositories;
 using HandoverTrackingSystem.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Application.Repositories;
 
 public interface IReportRepository : IAsyncRepository<Report, int>
 {
-    public Task<Report> GetByIdWithVisitorsAsync(int id);
-    public Task<Report> GetByIdWithVisitorsAndHandoverAsync(int id);
+    Task<Report> GetByIdWithVisitorsAsync(int id);
+    // Task<Report> GetByIdWithVisitorsAndHandoverAsync(int id);
+    Task<ICollection<Report>> GetAllWithHandoversAsync();
 }

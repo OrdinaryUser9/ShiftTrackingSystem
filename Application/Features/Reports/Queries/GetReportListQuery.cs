@@ -20,9 +20,9 @@ public class GetReportListQuery : IRequest<GetReportListDto>
 
         public async Task<GetReportListDto> Handle(GetReportListQuery request, CancellationToken cancellationToken)
         {
-            var reports = await _reportRepository.GetAllAsync();
+            var reports = await _reportRepository.GetAllWithHandoversAsync();
 
-            var mappedReports = _mapper.Map<IList<GetReportByIdDto>>(reports.Where(q => !q.IsDeleted));
+            var mappedReports = _mapper.Map<IList<GetReportByIdDto>>(reports);
 
             return new GetReportListDto
             {

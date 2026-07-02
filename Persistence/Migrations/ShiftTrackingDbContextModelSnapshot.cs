@@ -101,7 +101,8 @@ namespace Persistence.Migrations
 
                     b.HasIndex("Id");
 
-                    b.HasIndex("ReportId");
+                    b.HasIndex("ReportId")
+                        .IsUnique();
 
                     b.HasIndex("SenderId");
 
@@ -131,7 +132,7 @@ namespace Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Permissions", (string)null);
+                    b.ToTable("Permissions");
                 });
 
             modelBuilder.Entity("HandoverTrackingSystem.Models.Report", b =>
@@ -221,18 +222,18 @@ namespace Persistence.Migrations
                         new
                         {
                             Id = 1,
-                            CreationDate = new DateOnly(1, 1, 1),
+                            CreationDate = new DateOnly(2026, 6, 30),
                             IsDeleted = false,
                             Name = "Admin",
-                            UpdateDate = new DateOnly(1, 1, 1)
+                            UpdateDate = new DateOnly(2026, 6, 30)
                         },
                         new
                         {
                             Id = 2,
-                            CreationDate = new DateOnly(1, 1, 1),
+                            CreationDate = new DateOnly(2026, 6, 30),
                             IsDeleted = false,
                             Name = "Host",
-                            UpdateDate = new DateOnly(1, 1, 1)
+                            UpdateDate = new DateOnly(2026, 6, 30)
                         });
                 });
 
@@ -265,7 +266,7 @@ namespace Persistence.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("RolePermissions", (string)null);
+                    b.ToTable("RolePermissions");
                 });
 
             modelBuilder.Entity("HandoverTrackingSystem.Models.User", b =>
@@ -443,8 +444,8 @@ namespace Persistence.Migrations
                         .IsRequired();
 
                     b.HasOne("HandoverTrackingSystem.Models.Report", "Report")
-                        .WithMany("Handovers")
-                        .HasForeignKey("ReportId")
+                        .WithOne("Handover")
+                        .HasForeignKey("HandoverTrackingSystem.Models.Handover", "ReportId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
@@ -517,7 +518,8 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("HandoverTrackingSystem.Models.Report", b =>
                 {
-                    b.Navigation("Handovers");
+                    b.Navigation("Handover")
+                        .IsRequired();
 
                     b.Navigation("Visitors");
                 });

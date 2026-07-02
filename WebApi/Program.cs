@@ -1,4 +1,5 @@
 using Application;
+using HandoverTrackingSystem.BackgroundServices;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Persistence.Contexts;
@@ -10,6 +11,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddPersistenceServices(builder.Configuration);
 builder.Services.AddApplicationServices();
+
+// Added background job 
+builder.Services.AddHostedService<AutoSubmitReportsBackgroundService>();
+builder.Services.AddHostedService<AutoCancelHandoversBackgroundService>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
