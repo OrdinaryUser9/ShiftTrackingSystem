@@ -46,16 +46,16 @@
   &:hover { text-decoration: underline; }
 }
 
+// Fixed: two columns side by side, never wrapping
 .card-body {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
   margin-bottom: 12px;
+  align-items: start;
 }
 
 .note-block {
-  flex: 1;
-  min-width: 180px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -76,8 +76,7 @@
 }
 
 .pending-actions { margin-top: 8px; }
-
-.accept-form { margin-top: 12px; }
+.accept-form     { margin-top: 12px; }
 
 .accept-actions {
   display: flex;
@@ -98,22 +97,5 @@
   border-radius: 8px;
 }
 
-.accepted-badge {
-  background: #e8f5e9;
-  color: #2e7d32;
-}
-
-.resolved-note {
-  color: #555;
-  font-style: italic;
-}
-
-.status-chip {
-  font-size: 12px;
-  font-weight: 500;
-  padding: 4px 12px;
-  border-radius: 12px;
-  display: inline-block;
-  &.pending  { background: #fff3e0; color: #e65100; }
-  &.accepted { background: #e8f5e9; color: #2e7d32; }
-}
+.accepted-badge  { background: #e8f5e9; color: #2e7d32; }
+.resolved-note   { color: #555; font-style: italic; }

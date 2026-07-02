@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HandoverSend } from './handover-send';
+import { HandoverSendComponent } from './handover-send';
 
-describe('HandoverSend', () => {
-  let component: HandoverSend;
-  let fixture: ComponentFixture<HandoverSend>;
+describe('HandoverSendComponent', () => {
+  let component: HandoverSendComponent;
+  let fixture: ComponentFixture<HandoverSendComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HandoverSend],
+      imports: [HandoverSendComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HandoverSend);
+    fixture = TestBed.createComponent(HandoverSendComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

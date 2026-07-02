@@ -77,11 +77,21 @@ export class HandoverListComponent implements OnInit {
   }
 
   statusLabel(status: HandoverStatus): string {
-    return status === HandoverStatus.Accepted ? 'Accepted' : 'Pending';
+    switch (status) {
+      case HandoverStatus.Pending:       return 'Pending';
+      case HandoverStatus.Accepted:      return 'Accepted';
+      case HandoverStatus.AutoCancelled: return 'Auto-Cancelled';
+      default: return 'Unknown';
+    }
   }
 
   statusClass(status: HandoverStatus): string {
-    return status === HandoverStatus.Accepted ? 'accepted' : 'pending';
+    switch (status) {
+      case HandoverStatus.Pending:       return 'pending';
+      case HandoverStatus.Accepted:      return 'accepted';
+      case HandoverStatus.AutoCancelled: return 'auto-cancelled';
+      default: return 'unknown';
+    }
   }
 
   startAccept(handover: Handover): void {

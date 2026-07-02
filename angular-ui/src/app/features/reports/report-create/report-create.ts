@@ -22,6 +22,9 @@ import { VisitorService } from '../../../core/services/visitor';
 import { ShiftService } from '../../../core/services/shift';
 import { AuthService } from '../../../core/services/auth';
 
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { UserPickerDialogComponent } from '../../../shared/user-picker-dialog/user-picker-dialog';
+
 export interface AttendeeEntry {
   fullName: string;
   documentName: string;  // badgeCode for employees, doc name for guests
@@ -36,7 +39,8 @@ export interface AttendeeEntry {
     CommonModule, ReactiveFormsModule, FormsModule,
     MatToolbarModule, MatButtonModule, MatFormFieldModule,
     MatInputModule, MatTableModule, MatIconModule,
-    MatSelectModule, MatDividerModule, MatSnackBarModule
+    MatSelectModule, MatDividerModule, MatSnackBarModule,
+    MatDialogModule
   ],
   templateUrl: './report-create.html',
   styleUrl: './report-create.scss'
@@ -48,7 +52,7 @@ export class ReportCreateComponent implements OnInit {
   allUsers   = signal<User[]>([]);
   attendees  = signal<AttendeeEntry[]>([]);
 
-  userSearch  = '';
+  // userSearch  = '';
   saving      = false;
   detectedShiftId   = 0;
   detectedShiftName = '';
@@ -66,6 +70,7 @@ export class ReportCreateComponent implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private snackBar: MatSnackBar,
+    private dialog: MatDialog, 
     private reportService: ReportService,
     private userService: UserService,
     private visitorService: VisitorService,
@@ -98,15 +103,15 @@ export class ReportCreateComponent implements OnInit {
     });
   }
 
-  filteredUsers(): User[] {
-    const q = this.userSearch.toLowerCase().trim();
-    if (!q) return this.allUsers();
-    return this.allUsers().filter(u =>
-      u.fullName.toLowerCase().includes(q)   ||
-      u.badgeCode?.toLowerCase().includes(q) ||
-      u.email.toLowerCase().includes(q)
-    );
-  }
+  // filteredUsers(): User[] {
+  //   const q = this.userSearch.toLowerCase().trim();
+  //   if (!q) return this.allUsers();
+  //   return this.allUsers().filter(u =>
+  //     u.fullName.toLowerCase().includes(q)   ||
+  //     u.badgeCode?.toLowerCase().includes(q) ||
+  //     u.email.toLowerCase().includes(q)
+  //   );
+  // }
 
   isAdded(user: User): boolean {
     return this.attendees().some(a => a.isEmployee && a.documentName === user.badgeCode);
@@ -130,6 +135,25 @@ export class ReportCreateComponent implements OnInit {
     }]);
     this.guestForm.reset({ visitorType: VisitorType.Visitor });
   }
+
+  openUserPicker(): void {
+  const ref = this.dialog.open(UserPickerDialogComponent, {
+    disableClose: true,
+    data: {
+      users: this.allUsers(),
+      addedBadgeCodes: this.attendees()
+        .filter(a => a.isEmployee)
+        .map(a => a.documentName)
+    }
+  });
+
+  ref.componentInstance.userAdded.subscribe((user: User) => {
+    this.addEmployee(user);
+    ref.componentInstance.data.addedBadgeCodes = this.attendees()
+      .filter(a => a.isEmployee)
+      .map(a => a.documentName);
+  });
+}
 
   removeAttendee(index: number): void {
     this.attendees.update(list => list.filter((_, i) => i !== index));

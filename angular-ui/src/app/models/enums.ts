@@ -1,7 +1,8 @@
 export enum ReportStatus {
   IsDraft = 0,
   IsSubmitted = 1,
-  IsApproved = 2
+  IsApproved = 2,
+  AutoSubmitted = 3
 }
 
 export enum VisitorType {
@@ -12,5 +13,6 @@ export enum VisitorType {
 
 export enum HandoverStatus {
   Pending = 0,
-  Accepted = 1
+  Accepted = 1,
+  AutoCancelled = 2
 }

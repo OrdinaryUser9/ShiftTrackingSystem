@@ -104,6 +104,16 @@ export class HandoverSendComponent implements OnInit {
       case VisitorType.Employee:   return 'Employee';
       case VisitorType.Contractor: return 'Contractor';
       case VisitorType.Visitor:    return 'Visitor';
+      default:                     return 'Unknown';
+    }
+  }
+
+  typeClass(type: VisitorType): string {
+    switch (type) {
+      case VisitorType.Employee:   return 'type-0';
+      case VisitorType.Contractor: return 'type-1';
+      case VisitorType.Visitor:    return 'type-2';
+      default:                     return 'type-0';
     }
   }
 

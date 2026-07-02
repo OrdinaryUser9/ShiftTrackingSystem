@@ -23,6 +23,9 @@ import { ReportStatus } from '../../../models/enums';
 import { User } from '../../../models/user.model';
 import { VisitorType} from '../../../models/enums';
 
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { UserPickerDialogComponent } from '../../../shared/user-picker-dialog/user-picker-dialog';
+
 export interface AttendeeRow {
   id?: number;           // undefined = not yet in DB
   fullName: string;
@@ -40,6 +43,7 @@ export interface AttendeeRow {
     MatToolbarModule, MatButtonModule, MatFormFieldModule,
     MatInputModule, MatIconModule, MatTableModule,
     MatSelectModule, MatDividerModule, MatSnackBarModule,
+    MatDialogModule,
     NavbarComponent
   ],
   templateUrl: './report-edit.html',
@@ -58,7 +62,7 @@ export class ReportEditComponent implements OnInit {
   reportStatus = signal<number>(0);
   ReportStatus = ReportStatus;
 
-  userSearch = '';
+  // userSearch = '';
 
   userColumns     = ['fullName', 'badgeCode', 'email', 'add'];
   attendeeColumns = ['fullName', 'documentName', 'type', 'remove'];
@@ -74,6 +78,7 @@ export class ReportEditComponent implements OnInit {
     private route:          ActivatedRoute,
     private router:         Router,
     private snackBar:       MatSnackBar,
+    private dialog:         MatDialog, 
     private reportService:  ReportService,
     private userService:    UserService,
     private visitorService: VisitorService,
@@ -99,7 +104,9 @@ export class ReportEditComponent implements OnInit {
           this.reportStatus.set(r.status);
           this.noteForm.patchValue({ note: r.note });
 
-          if (r.status === ReportStatus.IsSubmitted || r.status === ReportStatus.IsApproved) {
+          if (r.status === ReportStatus.IsSubmitted 
+              || r.status === ReportStatus.IsApproved
+              || r.status === ReportStatus.AutoSubmitted) {
             this.noteForm.disable();
             this.guestForm.disable();
           }
@@ -123,15 +130,15 @@ export class ReportEditComponent implements OnInit {
 }
   
 
-  filteredUsers(): User[] {
-    const q = this.userSearch.toLowerCase().trim();
-    if (!q) return this.allUsers();
-    return this.allUsers().filter(u =>
-      u.fullName.toLowerCase().includes(q)   ||
-      u.badgeCode?.toLowerCase().includes(q) ||
-      u.email.toLowerCase().includes(q)
-    );
-  }
+  // filteredUsers(): User[] {
+  //   const q = this.userSearch.toLowerCase().trim();
+  //   if (!q) return this.allUsers();
+  //   return this.allUsers().filter(u =>
+  //     u.fullName.toLowerCase().includes(q)   ||
+  //     u.badgeCode?.toLowerCase().includes(q) ||
+  //     u.email.toLowerCase().includes(q)
+  //   );
+  // }
 
   // An employee counts as "added" if they're in the list and NOT staged for deletion
   isAdded(user: User): boolean {
@@ -150,6 +157,26 @@ export class ReportEditComponent implements OnInit {
       isEmployee:   true
       // id is undefined — will be created on Save
     }]);
+  }
+
+  openUserPicker(): void {
+    const ref = this.dialog.open(UserPickerDialogComponent, {
+      disableClose: true,
+      data: {
+        users: this.allUsers(),
+        addedBadgeCodes: this.visibleAttendees()
+          .filter(a => a.isEmployee)
+          .map(a => a.documentName)
+      }
+    });
+
+    ref.componentInstance.userAdded.subscribe((user: User) => {
+      this.addEmployee(user);
+      // update the dialog's added list in real time
+      ref.componentInstance.data.addedBadgeCodes = this.visibleAttendees()
+        .filter(a => a.isEmployee)
+        .map(a => a.documentName);
+    });
   }
 
   // Stage guest — no API call yet
@@ -248,7 +275,8 @@ export class ReportEditComponent implements OnInit {
 
   get isSubmitted(): boolean {
     return this.reportStatus() === ReportStatus.IsSubmitted
-        || this.reportStatus() === ReportStatus.IsApproved;
+        || this.reportStatus() === ReportStatus.IsApproved
+        || this.reportStatus() === ReportStatus.AutoSubmitted;
   }
 
   goBack(): void { this.router.navigate(['/reports']); }

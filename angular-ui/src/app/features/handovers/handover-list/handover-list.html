@@ -25,48 +25,54 @@
             </div>
           </div>
 
+          <!-- SENT TAB card body -->
           <div class="card-body">
             <div class="note-block">
-              <span class="label">From</span>
-              <strong>{{ getUserName(h.senderId) }}</strong>
+              <span class="label">Sent to</span>
+              <strong>{{ getUserName(h.acceptorId) }}</strong>
               <p class="note-text">{{ h.senderNote }}</p>
             </div>
-            <div class="note-block"
-                 *ngIf="h.status === HandoverStatus.Accepted && h.acceptorNote">
-              <span class="label">Your note</span>
+            <div class="note-block" *ngIf="h.acceptorNote">
+              <span class="label">Acceptor's reply</span>
               <p class="note-text">{{ h.acceptorNote }}</p>
             </div>
           </div>
 
           <ng-container *ngIf="h.status === HandoverStatus.Pending">
-            <div *ngIf="acceptingId() !== h.id" class="pending-actions">
-              <button mat-raised-button color="primary" (click)="startAccept(h)">
-                <mat-icon>check</mat-icon> Accept
-              </button>
-            </div>
-            <div *ngIf="acceptingId() === h.id" class="accept-form">
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Your acceptor note</mat-label>
-                <textarea matInput [(ngModel)]="acceptorNote" rows="3"
-                          placeholder="Add your note before accepting..."></textarea>
-              </mat-form-field>
-              <div class="accept-actions">
-                <button mat-stroked-button (click)="cancelAccept()">Cancel</button>
-                <button mat-raised-button color="primary" (click)="confirmAccept(h)">
-                  <mat-icon>check_circle</mat-icon> Confirm Accept
+              <div *ngIf="acceptingId() !== h.id" class="pending-actions">
+                <button mat-raised-button color="primary" (click)="startAccept(h)">
+                  <mat-icon>check</mat-icon> Accept
                 </button>
               </div>
-            </div>
-          </ng-container>
+              <div *ngIf="acceptingId() === h.id" class="accept-form">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Your acceptor note</mat-label>
+                  <textarea matInput [(ngModel)]="acceptorNote" rows="3"
+                            placeholder="Add your note before accepting..."></textarea>
+                </mat-form-field>
+                <div class="accept-actions">
+                  <button mat-stroked-button (click)="cancelAccept()">Cancel</button>
+                  <button mat-raised-button color="primary" (click)="confirmAccept(h)">
+                    <mat-icon>check_circle</mat-icon> Confirm Accept
+                  </button>
+                </div>
+              </div>
+            </ng-container>
 
-          <div *ngIf="h.status === HandoverStatus.Accepted"
-               class="resolved-badge accepted-badge">
-            <mat-icon>check_circle</mat-icon>
-            <span>Accepted</span>
-            <span *ngIf="h.acceptorNote" class="resolved-note">
-              — {{ h.acceptorNote }}
-            </span>
-          </div>
+            <div *ngIf="h.status === HandoverStatus.Accepted"
+                class="resolved-badge accepted-badge">
+              <mat-icon>check_circle</mat-icon>
+              <span>Accepted</span>
+              <span *ngIf="h.acceptorNote" class="resolved-note">
+                — {{ h.acceptorNote }}
+              </span>
+            </div>
+
+            <div *ngIf="h.status === HandoverStatus.AutoCancelled"
+                class="resolved-badge cancelled-badge">
+              <mat-icon>cancel</mat-icon>
+              <span>Auto-Cancelled — recipient did not respond in time</span>
+            </div>
         </div>
       </div>
     </mat-tab>

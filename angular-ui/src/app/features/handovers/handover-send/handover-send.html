@@ -33,7 +33,7 @@
         <div *ngFor="let v of r.visitors" class="attendee-item">
           <mat-icon class="attendee-icon">person</mat-icon>
           <span class="attendee-name">{{ v.fullName }}</span>
-          <span class="attendee-type">{{ visitorTypeLabel(v.visitorType) }}</span>
+          <span [class]="'type-chip ' + typeClass(v.visitorType)">{{ visitorTypeLabel(v.visitorType) }}</span>
         </div>
       </div>
     </ng-container>

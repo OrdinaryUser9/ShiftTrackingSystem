@@ -1,0 +1,64 @@
+<div class="dialog-header">
+  <span class="dialog-title">Report #{{ data.id }}</span>
+  <span [class]="'status-chip ' + statusClass(data.status)">
+    {{ statusLabel(data.status) }}
+  </span>
+</div>
+
+<mat-dialog-content class="dialog-content">
+
+  <div class="meta-row">
+    <mat-icon>calendar_today</mat-icon>
+    <span>{{ data.reportDate | date:'dd MMM yyyy, HH:mm' }}</span>
+  </div>
+
+  <mat-divider style="margin: 12px 0"></mat-divider>
+
+  <div class="section-label">Note</div>
+  <p class="note-text">{{ data.note || '—' }}</p>
+
+  <mat-divider style="margin: 12px 0"></mat-divider>
+
+  <div class="section-label">Attendees ({{ (data.visitors ?? []).length }})</div>
+
+  <p *ngIf="!data.visitors || data.visitors.length === 0" class="empty">
+    No attendees recorded.
+  </p>
+
+  <div *ngFor="let v of data.visitors" class="attendee-row">
+    <mat-icon class="attendee-icon">person</mat-icon>
+    <span class="attendee-name">{{ v.fullName }}</span>
+    <span [class]="'type-chip type-' + v.visitorType">
+      {{ visitorTypeLabel(v.visitorType) }}
+    </span>
+    <span class="badge-code" *ngIf="v.documentName">{{ v.documentName }}</span>
+  </div>
+
+  <ng-container *ngIf="data.handover">
+    <mat-divider style="margin: 12px 0"></mat-divider>
+    <div class="section-label">Handover</div>
+
+    <div class="handover-grid">
+      <div class="handover-col">
+        <span class="field-label">Sender note</span>
+        <p class="note-text">{{ data.handover.senderNote || '—' }}</p>
+      </div>
+      <div class="handover-col">
+        <span class="field-label">Acceptor note</span>
+        <p class="note-text">{{ data.handover.acceptorNote || '—' }}</p>
+      </div>
+    </div>
+
+    <div class="handover-status-row">
+      <span class="field-label">Status</span>
+      <span [class]="'status-chip ' + (data.handover.status === HandoverStatus.Accepted ? 'accepted' : 'pending')">
+        {{ data.handover.status === HandoverStatus.Accepted ? 'Accepted' : 'Pending' }}
+      </span>
+    </div>
+  </ng-container>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

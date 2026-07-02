@@ -58,14 +58,8 @@
   gap: 12px;
 }
 
-.type-chip {
-  font-size: 12px;
-  font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 12px;
-  display: inline-block;
+td.mat-cell { vertical-align: middle; }
 
-  &.type-0 { background: #e3f2fd; color: #1565c0; }
-  &.type-1 { background: #fff3e0; color: #e65100; }
-  &.type-2 { background: #f3e5f5; color: #6a1b9a; }
+.picker-btn {
+  margin-bottom: 0px;
 }

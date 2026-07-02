@@ -1,0 +1,84 @@
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 8px;
+}
+
+.dialog-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.dialog-content {
+  padding: 0 24px 8px !important;
+  min-width: 500px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 13px;
+  margin: 8px 0;
+
+  mat-icon { font-size: 16px; height: 16px; width: 16px; }
+}
+
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #999;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.note-text {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.attendee-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+}
+
+.attendee-icon { font-size: 18px; height: 18px; width: 18px; color: #888; }
+.attendee-name { flex: 1; font-weight: 500; }
+.badge-code    { color: #999; font-size: 12px; }
+.empty         { color: #bbb; font-size: 13px; padding: 8px 0; margin: 0; }
+
+// Handover section — two columns
+.handover-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.handover-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.handover-status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.field-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #aaa;
+  letter-spacing: 0.4px;
+}

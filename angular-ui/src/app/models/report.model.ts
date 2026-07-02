@@ -1,5 +1,6 @@
 import { ReportStatus } from './enums';
 import { Visitor } from './visitor.model';
+import { Handover } from './handover.model';
 
 export interface Report {
   id?: number;
@@ -9,6 +10,7 @@ export interface Report {
   status: ReportStatus;
   shiftId: number;
   visitors?: Visitor[];
+  handover?: Handover;
 }
 
 export interface GetReportListResponse {
